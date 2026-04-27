@@ -1,0 +1,118 @@
+// Criar uma imagem (256x256) em tons de cinzento, desenhar um gradiente e gravar para ficheiro
+int main(void)
+{
+	IVC *image;
+	int x, y;
+	long int pos;
+
+	image = vc_image_new(256, 256, 1, 255);
+	if (image == NULL)
+	{
+		printf("ERROR -> vc_image_new():\n\tOut of memory!\n");
+		getchar();
+		return 0;
+	}
+
+	for (x = 0; x<image->width; x++)
+	{
+		for (y = 0; y<image->height; y++)
+		{
+			pos = y * image->bytesperline + x * image->channels;
+
+			image->data[pos] = (unsigned char) x;
+		}
+	}
+
+	vc_write_image("horizontal.pgm", image);
+
+	system("FilterGear horizontal.pgm"); // Output
+
+	vc_image_free(image);
+
+	printf("Press any key to exit...\n");
+	getchar();
+
+	return 0;
+}
+
+
+-----
+
+
+// Criar uma imagem (256x256) em tons de cinzento, desenhar um gradiente e gravar para ficheiro
+int main(void)
+{
+	IVC *image;
+	int x, y;
+	long int pos;
+
+	image = vc_image_new(256, 256, 1, 255);
+	if (image == NULL)
+	{
+		printf("ERROR -> vc_image_new():\n\tOut of memory!\n");
+		getchar();
+		return 0;
+	}
+
+	for (x = 0; x<image->width; x++)
+	{
+		for (y = 0; y<image->height; y++)
+		{
+			pos = y * image->bytesperline + x * image->channels;
+
+			image->data[pos] = (unsigned char) y;
+		}
+	}
+
+	vc_write_image("vertical.pgm", image);
+
+	system("FilterGear vertical.pgm"); // Output
+
+	vc_image_free(image);
+
+	printf("Press any key to exit...\n");
+	getchar();
+
+	return 0;
+}
+
+
+-----
+
+
+// Criar uma imagem (256x256) em tons de cinzento, desenhar um gradiente e gravar para ficheiro
+int main(void)
+{
+	IVC *image;
+	int x, y;
+	long int pos;
+
+	image = vc_image_new(256, 256, 1, 255);
+	if (image == NULL)
+	{
+		printf("ERROR -> vc_image_new():\n\tOut of memory!\n");
+		getchar();
+		return 0;
+	}
+
+	for (x = 0; x<image->width; x++)
+	{
+		for (y = 0; y<image->height; y++)
+		{
+			pos = y * image->bytesperline + x * image->channels;
+
+			image->data[pos] = (unsigned char) ((x + y) / 2);
+		}
+	}
+
+	vc_write_image("diagonal.pgm", image);
+
+	system("FilterGear diagonal.pgm"); // Output
+
+	vc_image_free(image);
+
+	printf("Press any key to exit...\n");
+	getchar();
+
+	return 0;
+}

@@ -1,0 +1,86 @@
+// Classifier variable
+let classifier;
+
+// Model URL
+let imageModelURL = "https://teachablemachine.withgoogle.com/models/fDVQi468x/";
+
+// Video
+let video;
+let flippedVideo;
+
+// To store the classification result
+let label = "";
+let img;
+
+let AppVideoWidth = 356;
+let AppVideoHeight = 530;
+
+// In the first step we will load the model
+function preload() {
+	classifier = ml5.imageClassifier(imageModelURL + "model.json");
+	img = loadImage("https://2ai.ipca.pt/wp-content/uploads/2018/03/cropped-2AI-ultimas-hipoteses-11-3.png");
+}
+
+function setup() {
+	createCanvas(AppVideoWidth, AppVideoHeight);
+
+	// Create the video
+	//video = createCapture(VIDEO);
+
+	var constraints = {
+		audio: false,
+		video: { facingMode: "environment" },
+		optional: [{ maxFrameRate: 10 }]
+	};
+	video = createCapture(constraints);
+	video.size(AppVideoWidth, AppVideoHeight);
+	video.hide();
+
+	flippedVideo = ml5.flipImage(video)
+
+	// Start classifying
+	classifyVideo();
+}
+
+function draw() {
+	// Set the background color to black
+	background(0);
+
+	// Draw the video (compatible with Android and iOS)
+	image(video, 0, 0, AppVideoWidth, AppVideoHeight);
+
+	// Draw the label (in white)
+	fill(255);
+	textSize(30);
+	textAlign(CENTER);
+	text(label, width / 2, height - 18);
+	image(img, 10, height-55, 100, 52);
+}
+
+// Get a prediction for the current video frame
+function classifyVideo() {
+	flippedVideo = ml5.flipImage(video)
+	classifier.classify(flippedVideo, gotResult);
+}
+
+// When we get a result
+function gotResult(error, results) {
+	// If there is an error
+	if (error) {
+		console.error(error);
+		return;
+	}
+
+	// The results are in an array ordered by confidence.
+	// console.log(results[0]);
+	if(results[0].confidence > 0.85){
+		label = results[0].label;
+	}
+	else {
+		label = "...";
+	}
+	flippedVideo.remove();
+
+	// Classifiy again!
+	classifyVideo();
+}
